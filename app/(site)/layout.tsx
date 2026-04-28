@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Open_Sans, Fraunces } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HomeScrollLock from "@/components/HomeScrollLock";
@@ -40,6 +41,7 @@ export default function SiteLayout({
           {children}
         </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
