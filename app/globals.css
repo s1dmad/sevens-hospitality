@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;       /* Kept as dark black/charcoal */
+  --color-muted: #6B6B6B;
+  --color-accent: #92b03f;     /* Primary color */
+  --color-accent-2: #e9e969;   /* Secondary color */
+  --color-border: #E8E2D8;
+
+  --font-serif: "Open Sans", sans-serif;
+  --font-sans: "Open Sans", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Card flip base styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Hero gradient drift — three blobs, staggered phases */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(-8%, -6%, 0) scale(1); }
+  50%      { transform: translate3d(12%, 8%, 0) scale(1.18); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(10%, 4%, 0) scale(1.1); }
+  50%      { transform: translate3d(-12%, -10%, 0) scale(0.95); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0%, 12%, 0) scale(0.95); }
+  50%      { transform: translate3d(-6%, -8%, 0) scale(1.2); }
+}
+
+.hero-blob-a { animation: drift-a 22s ease-in-out infinite; }
+.hero-blob-b { animation: drift-b 28s ease-in-out -7s infinite; }
+.hero-blob-c { animation: drift-c 25s ease-in-out -14s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob-a, .hero-blob-b, .hero-blob-c { animation: none; }
 }
